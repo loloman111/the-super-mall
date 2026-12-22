@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SUPER MALL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
+header{background:#151515;color:white;padding:20px}
+header h2{margin:0;color:#f5c542}
+header p{margin:6px 0 0;font-size:13px}
+.search{padding:15px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+h3{padding:0 15px}
+.categories{display:flex;gap:9px;overflow:auto;padding:10px}
+.categories button{border:0;padding:12px;background:white;border-radius:10px;white-space:nowrap}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.product{background:white;padding:12px;border-radius:12px}
+.product .photo{font-size:55px;text-align:center;padding:20px;background:#eee;border-radius:10px}
+.product h4{margin:10px 0}
+.price{color:#b08000;font-weight:bold}
+.product button{width:100%;background:#171717;color:white;padding:11px;border:0;border-radius:8px}
+footer{background:#151515;color:white;text-align:center;padding:20px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+<h2>THE SUPER MALL</h2>
+<p>Everything you need, all in one place.</p>
+</header>
+<div class="search">
+<input id="search" placeholder="Search for products..." oninput="showProducts()">
+</div>
+<h3>Shop by category</h3>
+<div class="categories">
+<button onclick="filter('All')">All</button>
+<button onclick="filter('Electronics')">Electronics</button>
+<button onclick="filter('Fashion')">Fashion</button>
+<button onclick="filter('Beauty')">Beauty</button>
+<button onclick="filter('Home')">Home</button>
+<button onclick="filter('Food')">Food</button>
+</div>
+<h3>Featured products</h3>
+<div class="products" id="products"></div>
+<footer>
+<h3>THE SUPER MALL</h3>
+<p>Ghana's online shopping marketplace</p>
+<p>Contact us to become a seller.</p>
+</footer>
+<script>
+const items=[
+{name:"Smartphone",cat:"Electronics",price:1500,icon:"📱"},
+{name:"Wireless Earbuds",cat:"Electronics",price:150,icon:"🎧"},
+{name:"Sneakers",cat:"Fashion",price:250,icon:"👟"},
+{name:"Wrist Watch",cat:"Fashion",price:180,icon:"⌚"},
+{name:"Beauty Set",cat:"Beauty",price:120,icon:"💄"},
+{name:"Sofa",cat:"Home",price:2200,icon:"🛋️"},
+{name:"Groceries",cat:"Food",price:100,icon:"🛒"},
+{name:"Handbag",cat:"Fashion",price:200,icon:"👜"}
+];
+let category="All";
+function filter(c){category=c;showProducts()}
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=items.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="product">
+<div class="photo">${p.icon}</div>
+<h4>${p.name}</h4>
+<p class="price">GH₵ ${p.price}</p>
+<button onclick="alert('Contact the seller to order this product.')">View product</button>
+</div>`).join("");
+}
+showProducts();
+</script>
+</body>
+</html>
