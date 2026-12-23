@@ -70,7 +70,7 @@ document.getElementById("products").innerHTML=list.map(p=>`
 <div class="photo">${p.icon}</div>
 <h4>${p.name}</h4>
 <p class="price">GH₵ ${p.price}</p>
-<button onclick="alert('Contact the seller to order this product.')">View product</button>
+<button onclick="window.open('https://wa.me/233559636261?text=Hello%20I%20want%20to%20order%20${encodeURIComponent(p.name)}','_blank')">Order on WhatsApp</button>
 </div>`).join("");
 }
 showProducts();
